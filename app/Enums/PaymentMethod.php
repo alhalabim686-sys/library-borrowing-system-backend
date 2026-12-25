@@ -12,4 +12,9 @@ enum PaymentMethod: string
     {
         return $this === self::Cash;
     }
+
+    public function label(): string
+    {
+        return __('enums.payment_method.'.$this->value);
+    }
 }

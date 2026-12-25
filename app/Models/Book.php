@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\BookFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -10,12 +12,20 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Book extends Model
 {
-    use SoftDeletes;
+    /** @use HasFactory<BookFactory> */
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'category_id', 'title', 'author', 'description', 'rental_price', 'total_quantity',
     ];
     // reserved_quantity / borrowed_quantity are changed ONLY by InventoryService.
+
+    /** Same defaults as the database, so a freshly created model is already complete. */
+    protected $attributes = [
+        'total_quantity' => 1,
+        'reserved_quantity' => 0,
+        'borrowed_quantity' => 0,
+    ];
 
     protected $appends = ['available_quantity'];
 

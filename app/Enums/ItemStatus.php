@@ -9,4 +9,9 @@ enum ItemStatus: string
     case ReturnRequested = 'return_requested';
     case Returned = 'returned';
     case Cancelled = 'cancelled';
+
+    public function label(): string
+    {
+        return __('enums.item_status.'.$this->value);
+    }
 }

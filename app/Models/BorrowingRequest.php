@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\BorrowingRequestStatus;
+use Database\Factories\BorrowingRequestFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,8 +13,16 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class BorrowingRequest extends Model
 {
+    /** @use HasFactory<BorrowingRequestFactory> */
+    use HasFactory;
+
     protected $fillable = ['user_id', 'delivery_address', 'location_details'];
     // status / *_at are changed by the state-transition code only.
+
+    /** Same default as the database. */
+    protected $attributes = [
+        'status' => 'pending',
+    ];
 
     protected function casts(): array
     {
