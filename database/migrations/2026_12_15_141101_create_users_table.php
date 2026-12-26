@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('phone', 25)->unique();
             $table->string('password', 255);
             $table->string('role', 20)->default('borrower'); // borrower | owner
+            $table->decimal('balance', 10, 2)->default(0); // عمود الرصيد في جدول المستخدمين
             $table->string('preferred_language', 5)->default('ar'); // ar | en
             $table->timestamps();
         });

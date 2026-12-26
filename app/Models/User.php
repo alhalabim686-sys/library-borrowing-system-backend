@@ -18,7 +18,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory;
 
     // `role` is intentionally NOT fillable: it is set explicitly on the server (Seeder / AuthService).
-    protected $fillable = ['name', 'phone', 'password', 'preferred_language'];
+    protected $fillable = ['name', 'phone', 'password', 'preferred_language', 'balance'];
 
     protected $hidden = ['password'];
 
@@ -28,6 +28,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'role' => UserRole::class,
             'preferred_language' => Language::class,
+            'balance' => 'decimal:2',
         ];
     }
 

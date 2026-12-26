@@ -22,6 +22,7 @@ return [
         'cash' => 'Cash on delivery',
         'bank_transfer' => 'Bank transfer',
         'sham_cash' => 'Sham Cash',
+        'wallet' => 'Electronic Wallet',
     ],
     'payment_status' => [
         'unpaid' => 'Unpaid',

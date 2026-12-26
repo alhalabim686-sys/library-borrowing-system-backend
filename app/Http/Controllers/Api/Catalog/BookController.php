@@ -37,4 +37,26 @@ final class BookController extends Controller
             new BookResource($this->catalog->details($book, $request->user()))
         );
     }
+
+    /**
+     * POST /api/books
+     */
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'category_id'    => ['required', 'integer', 'exists:categories,id'],
+            'title'          => ['required', 'string', 'max:255'],
+            'author'         => ['required', 'string', 'max:255'],
+            'description'    => ['nullable', 'string'],
+            'rental_price'   => ['required', 'numeric', 'min:0'],
+            'total_quantity' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $book = Book::create($validated);
+
+        return ApiResponse::created(
+            new BookResource($book->load('category')),
+            'تمت إضافة الكتاب بنجاح.'
+        );
+    }
 }

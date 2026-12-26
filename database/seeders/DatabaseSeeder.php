@@ -11,7 +11,10 @@ class DatabaseSeeder extends Seeder
         $this->call(OwnerUserSeeder::class);
 
         if (! app()->environment('production')) {
-            $this->call(CatalogSeeder::class);
+            $this->call([
+                CatalogSeeder::class,
+                DemoDataSeeder::class,
+            ]);
         }
     }
 }

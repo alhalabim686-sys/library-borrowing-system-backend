@@ -7,6 +7,7 @@ enum PaymentMethod: string
     case Cash = 'cash';
     case BankTransfer = 'bank_transfer';
     case ShamCash = 'sham_cash';
+    case Wallet = 'wallet';
 
     public function isCash(): bool
     {

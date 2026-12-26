@@ -1,11 +1,26 @@
 <?php
 
-// Owner-only routes (already behind auth:sanctum + role:owner). Owner: developer 2.
-//
-// Planned (see the API contract in the SRS):
-//   categories : POST /categories, PUT|DELETE /categories/{category}
-//   books      : POST /books, PUT|DELETE /books/{book}        (use InventoryService::adjustTotal for the quantity)
-//   requests   : PUT /borrowing-requests/{id}/approve|reject|ship|receive
-//   payments   : PUT /payments/{id}/confirm|revert
-//   returns    : PUT /borrowing-request-items/{id}/confirm-return
-//   reports    : GET /reports/borrowed-books, GET /reports/borrowing-requests
+use App\Http\Controllers\Api\BorrowingRequestController;
+use App\Http\Controllers\Api\Catalog\BookController;
+use App\Http\Controllers\Api\Catalog\CategoryController;
+use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\ReportController;
+use Illuminate\Support\Facades\Route;
+
+// Owner-only routes (already behind auth:sanctum + role:owner).
+
+// Catalog management
+Route::post('/categories', [CategoryController::class, 'store']);
+Route::post('/books', [BookController::class, 'store']);
+
+// Borrowing requests workflow
+Route::put('/borrowing-requests/{id}/approve', [BorrowingRequestController::class, 'approve'])->whereNumber('id');
+Route::put('/borrowing-requests/{id}/ship', [BorrowingRequestController::class, 'ship'])->whereNumber('id');
+
+// Payments & Wallets management
+Route::post('/wallets/top-up', [PaymentController::class, 'topUp']);
+Route::put('/payments/{id}/confirm', [PaymentController::class, 'confirm'])->whereNumber('id');
+Route::put('/payments/{id}/status', [PaymentController::class, 'updateStatus'])->whereNumber('id');
+
+// Owner reports
+Route::get('/reports/owner', [ReportController::class, 'ownerReport']);

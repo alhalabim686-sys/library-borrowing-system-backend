@@ -19,6 +19,7 @@ final class UserResource extends JsonResource
             'name' => $this->name,
             'phone' => $this->phone,
             'role' => $this->role->value,
+            'balance' => (float) ($this->balance ?? 0),
             'preferred_language' => $this->preferred_language->value,
             // Tells the app which layout direction to use (RTL for Arabic, LTR for English).
             'direction' => $this->preferred_language->direction(),

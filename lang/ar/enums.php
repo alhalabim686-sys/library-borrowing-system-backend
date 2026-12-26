@@ -22,6 +22,7 @@ return [
         'cash' => 'نقداً عند التسليم',
         'bank_transfer' => 'حوالة بنكية',
         'sham_cash' => 'شام كاش',
+        'wallet' => 'المحفظة الإلكترونية',
     ],
     'payment_status' => [
         'unpaid' => 'غير مدفوع',
